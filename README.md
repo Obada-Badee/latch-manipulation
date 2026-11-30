@@ -9,25 +9,30 @@ from the simulator — never from the planner's own report.
 The headline result is what that last distinction exposes: every
 configuration claims more than it does.
 
-| condition | detector | real success | self-reported | agreement |
-|---|---|---|---|---|
-| **LATCH** | corrected | **61.3%** (n=75) | 77% | 68% |
-| **naive: the same, with unverified skills** | corrected | **62.7%** | 79% | 65% |
-| LATCH | superseded | 61.3% | 65% | 69% |
-| no affordances | superseded | 53.3% | 79% | 59% |
-| no memory | superseded | 61.3% | 69% | 68% |
-| no affordances + no memory | superseded | 58.7% | 77% | 63% |
-| naive | superseded | 61.3% | 84% | 61% |
+| condition | model | detector | real success | self-reported | agreement |
+|---|---|---|---|---|---|
+| **LATCH** | gpt-oss-120b | corrected | **61.3%** (n=75) | 77% | 68% |
+| **naive: the same, with unverified skills** | gpt-oss-120b | corrected | **62.7%** | 79% | 65% |
+| LATCH | DeepSeek-V3.2 | corrected | 66.7% | 77% | 73% |
+| naive | DeepSeek-V3.2 | corrected | 73.3% | 88% | 72% |
+| LATCH | gpt-oss-120b | superseded | 61.3% | 65% | 69% |
+| no affordances | gpt-oss-120b | superseded | 53.3% | 79% | 59% |
+| no memory | gpt-oss-120b | superseded | 61.3% | 69% | 68% |
+| no affordances + no memory | gpt-oss-120b | superseded | 58.7% | 77% | 63% |
+| naive | gpt-oss-120b | superseded | 61.3% | 84% | 61% |
 
-Real success sits near 61% whatever is switched off; what the agent reports
-runs 4 to 25 points above it. The naive agent has skills that report success
+Real success sits near 61% for one model and 67-73% for the other, whatever
+is switched off; what the agent reports runs 4 to 25 points above it. The naive agent has skills that report success
 whenever their motion completes, which is how most language-model
 manipulation systems are built. On the superseded detector it claimed far
 more than the verified system at the same real success. Re-run on the
 corrected detector, the difference is **1.3 points (95% interval −2.7 to
 +5.3, resampling commands; command-level p = 1.0)**. Skill verification did
 not measurably change what this agent reports, and did not change what it
-achieves.
+achieves. A second model (DeepSeek-V3.2) gives the same answer: the naive
+arm reports 10.7 points more (95% interval −1.3 to +25.3; command-level
+p = 0.22), but it also succeeds 6.7 points more, and its over-claims differ
+by 2.7 points.
 
 The first comparison was one run per arm, significant at the trial level
 (Fisher p = 0.014). It did not survive its replication, while the full
@@ -50,7 +55,7 @@ every number below can be recomputed from source.
 | [`latch/`](latch/) | the ROS 2 workspace — build and run from here. Self-contained. |
 | [`latch/src/`](latch/src/) | five packages: the planner, the skill server, perception, the robot description, the MoveIt config. |
 | [`latch/tools/`](latch/tools/) | the benchmark, the dataset pipeline, and the verification scripts. Everything that measures, as opposed to runs. |
-| [`paper/data/`](paper/data/) | the 625 scored trials the results rest on — seven 75-trial runs (five conditions on the superseded detector, LATCH and naive on the corrected one), 80 recovery trials (20 from the first run, 60 induced and matched-control trials from the re-run), two 10-trial episode runs. |
+| [`paper/data/`](paper/data/) | the 775 scored trials the results rest on — nine 75-trial runs (five conditions on the superseded detector; LATCH and naive on the corrected one, for each of two models), 80 recovery trials (20 from the first run, 60 induced and matched-control trials from the re-run), two 10-trial episode runs. |
 | [`paper/figures/`](paper/figures/) | the script that draws the figures from that data. |
 
 ### Where to start reading
@@ -82,7 +87,8 @@ first column.
 | GPU | RTX 3070 Laptop (detector inference and training; not required to run the planner) |
 
 An LLM provider key is required for the planner. The system was measured on
-**DeepInfra** serving `openai/gpt-oss-120b`; a Groq backend for the same model
+**DeepInfra** serving `openai/gpt-oss-120b`, and the headline comparison was repeated with
+`deepseek-ai/DeepSeek-V3.2`; a Groq backend for the first model
 is included. The host is recorded in every decision-log record and, for runs
 from November 2026 on, in the `backend` and `model` columns of every result
 row, deliberately — the same weights served at a different quantisation are not
@@ -225,8 +231,8 @@ python3 tools/benchmark.py --no-verify --no-affordance --no-memory \
 
 ### The data
 
-[`paper/data/`](paper/data/) holds all 625 scored trials behind the results —
-the seven 75-trial runs, 80 recovery trials, and the two 10-trial episode
+[`paper/data/`](paper/data/) holds all 775 scored trials behind the results —
+the nine 75-trial runs, 80 recovery trials, and the two 10-trial episode
 runs. Figures regenerate from them directly:
 
 ```bash
