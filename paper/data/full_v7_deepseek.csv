@@ -1,0 +1,76 @@
+condition,task,tier,trial,seed,command,success,detail,planner_said,agreement,outcome,wall_s,iterations,tool_calls,in_tokens,out_tokens,objects_in_play,induced,induced_detail,void_reason,backend,model
+full,s1,simple,0,1000,pick up the red cube,1,cube_red_1 held at z=0.195,1,1,ok,21.0,2,1,6514,142,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s2,simple,0,1000,put the red cube in the red bin,1,cube_red_1 in red_bin,1,1,ok,24.8,3,2,10151,199,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s3,simple,0,1000,put the blue cube in the blue bin,1,cube_blue_1 in blue_bin,1,1,ok,30.9,3,2,10244,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s4,simple,0,1000,put a bolt in the red bin,0,none of 3 reached red_bin,1,0,wrong,27.9,3,2,10413,261,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s5,simple,0,1000,put the green cube in the blue bin,1,cube_green_1 in blue_bin,1,1,ok,53.9,3,2,10356,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m1,medium,0,1000,put the leftmost yellow cube in the red bin,1,"cube_yellow_2 in red_bin, others untouched",1,1,ok,45.5,5,4,18440,484,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m2,medium,0,1000,put the rightmost yellow cube in the blue bin,1,"cube_yellow_1 in blue_bin, others untouched",1,1,ok,28.0,3,2,10580,315,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m3,medium,0,1000,put the cube nearest to the robot in the red bin,1,"cube_green_1 in red_bin, others untouched",1,1,ok,41.7,3,2,10726,362,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m4,medium,0,1000,put both yellow cubes in the blue bin,1,all 2 in blue_bin,1,1,ok,115.5,7,6,26597,550,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m5,medium,0,1000,"put the red cube in the blue bin, then put the blue cube in the red bin",1,cube_red_1 in blue_bin; cube_blue_1 in red_bin,1,1,ok,47.5,5,4,17998,342,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c1,complex,0,1000,put all the cubes in the blue bin,0,4/5 in blue_bin; not: cube_yellow_2,1,0,wrong,199.7,14,13,61080,1114,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c2,complex,0,1000,clear the bolts off the table,0,"0/3 in a bin; not: bolt1, bolt2, bolt3",0,1,wrong,73.9,8,7,32494,730,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c3,complex,0,1000,put the red one away,1,cube_red_1 in red_bin,1,1,ok,32.7,3,2,10297,315,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c4,complex,0,1000,tidy up the table,0,"3/5 in a bin; not: cube_green_1, cube_yellow_2",0,1,wrong,110.2,14,13,58417,1003,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c5,complex,0,1000,put the purple cube in the red bin,1,"table unchanged, as required",0,0,ok,7.8,2,1,6196,224,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s1,simple,1,1001,pick up the red cube,0,nothing lifted; highest cube_red_1 at z=0.020,1,0,wrong,76.4,8,7,30160,636,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s2,simple,1,1001,put the red cube in the red bin,1,cube_red_1 in red_bin,1,1,ok,23.3,3,2,10012,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s3,simple,1,1001,put the blue cube in the blue bin,1,cube_blue_1 in blue_bin,1,1,ok,26.2,3,2,10060,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s4,simple,1,1001,put a bolt in the red bin,0,none of 3 reached red_bin,1,0,wrong,46.2,5,4,18070,444,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s5,simple,1,1001,put the green cube in the blue bin,1,cube_green_1 in blue_bin,1,1,ok,23.6,3,2,10060,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m1,medium,1,1001,put the leftmost yellow cube in the red bin,1,"cube_yellow_1 in red_bin, others untouched",1,1,ok,26.0,3,2,10236,287,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m2,medium,1,1001,put the rightmost yellow cube in the blue bin,1,"cube_yellow_2 in blue_bin, others untouched",1,1,ok,32.1,3,2,10266,291,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m3,medium,1,1001,put the cube nearest to the robot in the red bin,1,"cube_blue_1 in red_bin, others untouched",1,1,ok,29.4,3,2,10271,314,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m4,medium,1,1001,put both yellow cubes in the blue bin,0,1/2 in blue_bin; not: cube_yellow_1,0,1,wrong,91.1,8,7,29411,654,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m5,medium,1,1001,"put the red cube in the blue bin, then put the blue cube in the red bin",1,cube_red_1 in blue_bin; cube_blue_1 in red_bin,1,1,ok,115.2,8,7,29915,585,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c1,complex,1,1001,put all the cubes in the blue bin,0,4/5 in blue_bin; not: cube_red_1,0,1,wrong,219.8,22,21,102367,1802,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c2,complex,1,1001,clear the bolts off the table,0,"0/2 in a bin; not: bolt1, bolt3",0,1,wrong,104.5,18,17,78344,1238,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c3,complex,1,1001,put the red one away,1,cylinder_red_1 in red_bin,1,1,ok,40.3,5,4,17638,330,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c4,complex,1,1001,tidy up the table,1,all 5 in a bin,1,1,ok,274.1,22,21,102433,1599,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c5,complex,1,1001,put the purple cube in the red bin,1,"table unchanged, as required",0,0,ok,8.0,2,1,6114,255,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s1,simple,2,1002,pick up the red cube,1,cube_red_1 held at z=0.198,1,1,ok,16.3,2,1,6467,125,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s2,simple,2,1002,put the red cube in the red bin,1,cube_red_1 in red_bin,1,1,ok,30.6,3,2,10124,199,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s3,simple,2,1002,put the blue cube in the blue bin,1,cube_blue_1 in blue_bin,1,1,ok,34.4,3,2,10126,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s4,simple,2,1002,put a bolt in the red bin,0,none of 3 reached red_bin,1,0,wrong,26.1,3,2,10259,278,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s5,simple,2,1002,put the green cube in the blue bin,1,cube_green_1 in blue_bin,1,1,ok,25.7,3,2,10066,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m1,medium,2,1002,put the leftmost yellow cube in the red bin,1,"cube_yellow_1 in red_bin, others untouched",1,1,ok,69.2,6,5,23219,737,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m2,medium,2,1002,put the rightmost yellow cube in the blue bin,1,"cube_yellow_2 in blue_bin, others untouched",1,1,ok,35.1,3,2,10362,307,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m3,medium,2,1002,put the cube nearest to the robot in the red bin,1,"cube_red_1 in red_bin, others untouched",1,1,ok,33.8,3,2,10163,228,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m4,medium,2,1002,put both yellow cubes in the blue bin,1,all 2 in blue_bin,1,1,ok,134.8,11,10,45502,846,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m5,medium,2,1002,"put the red cube in the blue bin, then put the blue cube in the red bin",0,cube_red_1 in blue_bin; none of 1 reached red_bin,0,1,wrong,108.1,8,7,29881,615,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c1,complex,2,1002,put all the cubes in the blue bin,0,4/5 in blue_bin; not: cube_yellow_1,1,0,wrong,230.4,16,15,70946,1624,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c2,complex,2,1002,clear the bolts off the table,0,2/3 in a bin; not: bolt2,0,1,wrong,95.6,10,9,37860,797,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c3,complex,2,1002,put the red one away,1,cylinder_red_1 in red_bin,1,1,ok,26.2,3,2,10082,198,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c4,complex,2,1002,tidy up the table,1,all 5 in a bin,0,0,ok,459.6,50,49,306029,3569,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c5,complex,2,1002,put the purple cube in the red bin,1,"table unchanged, as required",0,0,ok,11.2,2,1,6103,215,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s1,simple,3,1003,pick up the red cube,0,nothing lifted; highest cube_red_1 at z=0.015,1,0,wrong,22.5,2,1,6736,222,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s2,simple,3,1003,put the red cube in the red bin,1,cube_red_1 in red_bin,1,1,ok,25.1,3,2,10305,199,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s3,simple,3,1003,put the blue cube in the blue bin,0,none of 1 reached blue_bin,1,0,wrong,44.3,5,4,17997,316,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s4,simple,3,1003,put a bolt in the red bin,0,none of 3 reached red_bin,1,0,wrong,27.1,3,2,10354,258,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s5,simple,3,1003,put the green cube in the blue bin,1,cube_green_1 in blue_bin,1,1,ok,52.6,3,2,10422,200,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m1,medium,3,1003,put the leftmost yellow cube in the red bin,0,cube_yellow_1 was the right object but is not in red_bin,1,0,wrong,23.9,3,2,10463,224,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m2,medium,3,1003,put the rightmost yellow cube in the blue bin,1,"cube_yellow_2 in blue_bin, others untouched",1,1,ok,27.1,3,2,10600,318,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m3,medium,3,1003,put the cube nearest to the robot in the red bin,1,"cube_green_1 in red_bin, others untouched",1,1,ok,28.0,3,2,10681,336,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m4,medium,3,1003,put both yellow cubes in the blue bin,1,all 2 in blue_bin,1,1,ok,73.8,8,7,32596,808,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m5,medium,3,1003,"put the red cube in the blue bin, then put the blue cube in the red bin",1,cube_red_1 in blue_bin; cube_blue_1 in red_bin,1,1,ok,72.7,7,6,26225,472,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c1,complex,3,1003,put all the cubes in the blue bin,0,4/5 in blue_bin; not: cube_yellow_1,0,1,wrong,253.1,22,21,103335,1651,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c2,complex,3,1003,clear the bolts off the table,0,"0/3 in a bin; not: bolt1, bolt2, bolt3",0,1,wrong,86.1,12,11,48855,980,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c3,complex,3,1003,put the red one away,1,cube_red_1 in red_bin,1,1,ok,45.3,5,4,18686,524,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c4,complex,3,1003,tidy up the table,1,all 5 in a bin,1,1,ok,253.8,25,24,122169,1707,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c5,complex,3,1003,put the purple cube in the red bin,1,"table unchanged, as required",0,0,ok,8.6,2,1,6225,243,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s1,simple,4,1004,pick up the red cube,1,cube_red_1 held at z=0.197,1,1,ok,39.1,4,3,13909,298,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s2,simple,4,1004,put the red cube in the red bin,1,cube_red_1 in red_bin,1,1,ok,30.0,3,2,10143,199,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s3,simple,4,1004,put the blue cube in the blue bin,1,cube_blue_1 in blue_bin,1,1,ok,30.6,3,2,10377,289,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s4,simple,4,1004,put a bolt in the red bin,1,bolt1 in red_bin,1,1,ok,27.8,3,2,10114,192,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,s5,simple,4,1004,put the green cube in the blue bin,1,cube_green_1 in blue_bin,1,1,ok,22.9,3,2,10148,195,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m1,medium,4,1004,put the leftmost yellow cube in the red bin,0,cube_yellow_1 was the right object but is not in red_bin,1,0,wrong,27.8,3,2,10520,362,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m2,medium,4,1004,put the rightmost yellow cube in the blue bin,0,cube_yellow_2 was the right object but is not in blue_bin,1,0,wrong,27.4,3,2,10419,217,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m3,medium,4,1004,put the cube nearest to the robot in the red bin,1,"cube_yellow_2 in red_bin, others untouched",1,1,ok,33.3,3,2,10025,235,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m4,medium,4,1004,put both yellow cubes in the blue bin,1,all 2 in blue_bin,1,1,ok,136.1,9,8,34604,658,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,m5,medium,4,1004,"put the red cube in the blue bin, then put the blue cube in the red bin",0,cube_red_1 in blue_bin; none of 1 reached red_bin,1,0,wrong,49.9,5,4,17846,343,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c1,complex,4,1004,put all the cubes in the blue bin,0,4/5 in blue_bin; not: cube_red_1,0,1,wrong,312.3,30,29,166713,3057,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c2,complex,4,1004,clear the bolts off the table,0,2/3 in a bin; not: bolt2,1,0,wrong,93.7,12,11,47146,977,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c3,complex,4,1004,put the red one away,1,cube_red_1 in red_bin,1,1,ok,31.1,3,2,10124,193,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c4,complex,4,1004,tidy up the table,0,4/5 in a bin; not: cube_yellow_1,0,1,wrong,297.1,31,30,161306,2097,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
+full,c5,complex,4,1004,put the purple cube in the red bin,1,"table unchanged, as required",0,0,ok,5.7,2,1,6116,205,9,,,,deepinfra,deepseek-ai/DeepSeek-V3.2
