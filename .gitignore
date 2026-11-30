@@ -56,3 +56,7 @@ paper/figures/*.png
 # capture a figure is redrawn from (F7), not manuscript text.
 # The Overleaf projects ARE the manuscripts (LaTeX source of both papers).
 paper/overleaf/
+
+# local research notes about unpublished manuscripts
+paper/reports/
+paper/research_notes/
