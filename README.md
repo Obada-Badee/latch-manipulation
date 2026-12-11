@@ -6,8 +6,33 @@ and collision checker rather than scored by a learned model, grasps are
 verified from joint states before they are claimed, and task success is read
 from the simulator — never from the planner's own report.
 
+<p align="center">
+  <img src="latch/docs/demo/m4_both_yellow_cubes.gif" width="800"
+       alt="The arm moves a bolt out of the way, then puts two yellow cubes in the blue bin; an end card shows the agent and the simulator both scoring success">
+</p>
+
+*"Put both yellow cubes in the blue bin", start to finish at 6× speed. Left:
+the simulator. Right: the robot's own camera, with the detector's boxes and
+the ids the planner reasons about. Below: each tool call as it starts, and
+what the skill reported. Before acting, the planner was told that one cube
+could not be picked because a bolt was in the way of the fingers, so it moved
+the bolt first. The last card puts the agent's claim beside the simulator's
+verdict. ([MP4](latch/docs/demo/m4_both_yellow_cubes.mp4))*
+
 The headline result is what that last distinction exposes: every
 configuration claims more than it does.
+
+<p align="center">
+  <img src="latch/docs/demo/s4_bolt_over_claim.gif" width="800"
+       alt="After a failed first pick the arm picks a bolt and releases it at the red bin; the agent reports success, the simulator reports failure, and a bolt stands on the table beside the bin">
+</p>
+
+*The same card when the two disagree (4× speed). After a failed first pick,
+the second grasp passed its check, every skill after it reported success, and
+the agent said the bolt was in the red bin. The simulator found no bolt there; one is standing
+on the table beside it. This trial was chosen to show a disagreement: the
+other two recorded for it succeeded. In the scored run, LATCH over-claimed on
+3 of 5 trials of this command. ([MP4](latch/docs/demo/s4_bolt_over_claim.mp4))*
 
 | condition | model | detector | real success | self-reported | agreement |
 |---|---|---|---|---|---|

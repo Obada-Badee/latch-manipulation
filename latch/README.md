@@ -200,6 +200,9 @@ and nothing here was fitted to observed success rates.
   to a free-tier token budget, and its threats to validity
 * [`docs/screenshots/`](docs/screenshots/) — the arm in frame, casting a shadow
   across the table, with zero false detections on either
+* [`docs/demo/`](docs/demo/) — the two clips at the top of the repository
+  README, recorded with `tools/record_demo.py` and captioned by
+  `tools/demo_video.py`. Demo trials are not part of the scored data.
 
 Most modules run their own self-test as `python3 <file>`:
 
